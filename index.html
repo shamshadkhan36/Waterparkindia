@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaVenture India — Premium Water Park Experiences</title>
+    <meta name="description" content="Discover India's most spectacular water parks. Book premium experiences with instant confirmation.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0066ff;
+            --secondary-cyan: #00d4ff;
+            --accent-coral: #ff6b6b;
+            --accent-purple: #8b5cf6;
+            --dark-navy: #0a0e27;
+            --medium-navy: #1a1f3a;
+            --light-navy: #2a2f4a;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.8);
+            --text-muted: rgba(255, 255, 255, 0.6);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-navy);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(0, 102, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(255, 107, 107, 0.1) 0%, transparent 50%);
+            animation: backgroundFlow 15s ease-in-out infinite;
+            z-index: -2;
+        }
+
+        @keyframes backgroundFlow {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(2deg); }
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-bubble {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(139, 92, 246, 0.2));
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        .floating-bubble:nth-child(1) { width: 80px; height: 80px; left: 10%; animation-delay: 0s; }
+        .floating-bubble:nth-child(2) { width: 120px; height: 120px; left: 20%; animation-delay: -5s; }
+        .floating-bubble:nth-child(3) { width: 60px; height: 60px; left: 70%; animation-delay: -10s; }
+        .floating-bubble:nth-child(4) { width: 100px; height: 100px; left: 80%; animation-delay: -15s; }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '💧';
+            position: absolute;
+            right: -30px;
+            top: 0;
+            animation: droplet 2s ease-in-out infinite;
+        }
+
+        @keyframes droplet {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .nav-links a:hover::before {
+            opacity: 1;
+        }
+
+        .nav-links a:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(0, 102, 255, 0.1) 0%, 
+                rgba(0, 212, 255, 0.1) 50%, 
+                rgba(139, 92, 246, 0.1) 100%);
+            animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroGlow {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientMove 4s ease-in-out infinite, fadeInUp 1s ease-out 0.2s both;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Parks Section */
+        .parks-section {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-cyan);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .parks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .park-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .park-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 212, 255, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .park-card:hover::before {
+            opacity: 1;
+        }
+
+        .park-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            border-color: var(--secondary-cyan);
+        }
+
+        .park-image {
+            height: 280px;
+            background: linear-gradient(135deg, var(--medium-navy), var(--light-navy));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .park-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(0, 102, 255, 0.2) 0%, 
+                rgba(0, 212, 255, 0.2) 50%, 
+                rgba(139, 92, 246, 0.2) 100%);
+            animation: imageShimmer 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes imageShimmer {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+
+        .park-icon {
+            font-size: 5rem;
+            position: relative;
+            z-index: 2;
+            animation: iconFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .park-content {
+            padding: 2rem;
+        }
+
+        .park-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .park-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .park-location {
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .park-price {
+            text-align: right;
+        }
+
+        .price-from {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .price-amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .park-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .feature-tag {
+            background: rgba(0, 102, 255, 0.1);
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            color: var(--secondary-cyan);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .park-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-card-primary {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-card-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-card-secondary {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-card-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        /* About Page */
+        .about-section {
+            padding: 8rem 2rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out both;
+        }
+
+        .about-content p:nth-child(3) { animation-delay: 0.1s; }
+        .about-content p:nth-child(4) { animation-delay: 0.2s; }
+        .about-content p:nth-child(5) { animation-delay: 0.3s; }
+
+        /* Contact Page */
+        .contact-section {
+            padding: 8rem 2rem;
+            min-height: 100vh;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 24px;
+            margin-bottom: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-cyan);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .contact-method {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .contact-method:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary-cyan);
+        }
+
+        .contact-method i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Park Detail Page */
+        .park-detail-section {
+            padding: 8rem 2rem 4rem;
+            min-height: 100vh;
+        }
+
+        .back-button {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            color: var(--text-primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-bottom: 3rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+
+        .park-hero {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 24px;
+        }
+
+        .park-hero-image {
+            height: 300px;
+            background: linear-gradient(135deg, var(--medium-navy), var(--light-navy));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .park-hero-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(0, 102, 255, 0.3) 0%, 
+                rgba(0, 212, 255, 0.3) 50%, 
+                rgba(139, 92, 246, 0.3) 100%);
+            animation: imageShimmer 3s ease-in-out infinite alternate;
+        }
+
+        .park-hero-icon {
+            font-size: 8rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .park-hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .park-hero-location {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .park-hero-description {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .park-hero-pricing {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .price-item {
+            text-align: center;
+        }
+
+        .price-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-value {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .park-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .detail-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .detail-card:hover {
+            border-color: var(--secondary-cyan);
+            transform: translateY(-5px);
+        }
+
+        .detail-card h3 {
+            color: var(--secondary-cyan);
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .detail-list {
+            list-style: none;
+        }
+
+        .detail-list li {
+            color: var(--text-secondary);
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .detail-list li::before {
+            content: '✨';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-cyan);
+        }
+
+        .booking-section {
+            display: flex;
+            justify-content: center;
+        }
+
+        .booking-card {
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 24px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+
+        .booking-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.05), rgba(0, 212, 255, 0.05));
+            border-radius: 24px;
+            pointer-events: none;
+        }
+
+        .booking-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .booking-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--secondary-cyan);
+        }
+
+        .booking-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .person-selector {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .person-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .person-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .person-info {
+            text-align: left;
+        }
+
+        .person-type {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .person-age {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .person-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .person-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .person-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 102, 255, 0.3);
+        }
+
+        .person-btn:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .person-count {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary-cyan);
+            min-width: 30px;
+        }
+
+        .selected-date-display {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .date-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .date-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary-cyan);
+        }
+
+        .total-pricing {
+            margin-bottom: 2rem;
+        }
+
+        .total-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .payment-breakdown {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .advance-payment {
+            color: var(--secondary-cyan);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .remaining-payment {
+            color: var(--text-muted);
+        }
+
+        .book-now-button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            color: white;
+            border: none;
+            padding: 1.2rem 2rem;
+            border-radius: 16px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-now-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .book-now-button:hover::before {
+            left: 100%;
+        }
+
+        .book-now-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 102, 255, 0.4);
+        }
+
+        .booking-features {
+            display: flex;
+            justify-content: space-around;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .booking-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .booking-feature i {
+            color: var(--secondary-cyan);
+        }
+
+        /* Calendar Styles */
+        .calendar-modal {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .calendar-nav-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-nav-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .calendar-month-year {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary-cyan);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-muted);
+            padding: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .calendar-day:hover:not(.disabled) {
+            background: rgba(0, 212, 255, 0.2);
+            border-color: var(--secondary-cyan);
+        }
+
+        .calendar-day.selected {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            color: white;
+            border-color: transparent;
+        }
+
+        .calendar-day.disabled {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        .calendar-day.weekend {
+            border-color: var(--accent-coral);
+        }
+
+        .day-number {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .day-price {
+            font-size: 0.7rem;
+            color: var(--secondary-cyan);
+            font-weight: 500;
+        }
+
+        .calendar-day.selected .day-price {
+            color: white;
+        }
+
+        .calendar-legend {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.weekday {
+            background: var(--secondary-cyan);
+        }
+
+        .legend-dot.weekend {
+            background: var(--accent-coral);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: modalSlideIn 0.4s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -60%) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .success-modal-content {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .success-modal-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .booking-summary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .summary-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary-row.highlight {
+            color: var(--secondary-cyan);
+            font-weight: 600;
+        }
+
+        .summary-row.total {
+            border-top: 1px solid var(--glass-border);
+            padding-top: 0.8rem;
+            margin-top: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--medium-navy);
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-cyan);
+            transform: translateY(-3px);
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 0.8rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            width: 48px;
+            height: 48px;
+            position: relative;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .mobile-menu-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--secondary-cyan);
+            transform: scale(1.05);
+        }
+
+        .mobile-menu-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .mobile-menu-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Hamburger Icon Animation */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 20px;
+            height: 20px;
+            position: relative;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            position: absolute;
+        }
+
+        .hamburger span:nth-child(1) {
+            top: 0;
+        }
+
+        .hamburger span:nth-child(2) {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .hamburger span:nth-child(3) {
+            bottom: 0;
+        }
+
+        /* Active hamburger animation */
+        .mobile-menu-btn.active .hamburger span:nth-child(1) {
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+        .mobile-menu-btn.active .hamburger span:nth-child(2) {
+            opacity: 0;
+            transform: translateY(-50%) scale(0);
+        }
+
+        .mobile-menu-btn.active .hamburger span:nth-child(3) {
+            bottom: 50%;
+            transform: translateY(50%) rotate(-45deg);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(10, 14, 39, 0.98);
+                backdrop-filter: blur(20px);
+                border: 1px solid var(--glass-border);
+                border-radius: 0 0 20px 20px;
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                z-index: 999;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            }
+
+            .nav-links.active {
+                display: flex;
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-links a {
+                padding: 1rem 1.5rem;
+                border-radius: 12px;
+                text-align: center;
+                font-size: 1.1rem;
+                transform: translateX(-20px);
+                opacity: 0;
+                transition: all 0.3s ease;
+            }
+
+            .nav-links.active a {
+                transform: translateX(0);
+                opacity: 1;
+            }
+
+            .nav-links.active a:nth-child(1) { transition-delay: 0.1s; }
+            .nav-links.active a:nth-child(2) { transition-delay: 0.2s; }
+            .nav-links.active a:nth-child(3) { transition-delay: 0.3s; }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .parks-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .park-hero {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .park-hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .park-details {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-methods {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-features {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        /* Page Navigation */
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        /* Loading States */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+            position: relative;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 24px;
+            height: 24px;
+            margin: -12px 0 0 -12px;
+            border: 3px solid transparent;
+            border-top: 3px solid var(--secondary-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <div class="floating-bubble"></div>
+        <div class="floating-bubble"></div>
+        <div class="floating-bubble"></div>
+        <div class="floating-bubble"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo" onclick="showPage('home')">AquaVenture</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#" onclick="showPage('home'); toggleMobileMenu()">Home</a></li>
+                <li><a href="#" onclick="showPage('about'); toggleMobileMenu()">About</a></li>
+                <li><a href="#" onclick="showPage('contact'); toggleMobileMenu()">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Home Page -->
+    <main id="home-page" class="page-content active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-background"></div>
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-water"></i>
+                    Premium Water Park Experiences
+                </div>
+                <h1>Dive Into Adventure</h1>
+                <p>Discover India's most spectacular water parks and create unforgettable memories with your loved ones.</p>
+                <div class="hero-cta">
+                    <a href="#parks" class="btn-primary" onclick="smoothScrollTo('parks')">
+                        <i class="fas fa-ticket-alt"></i>
+                        Explore Parks
+                    </a>
+                    <a href="#" class="btn-secondary" onclick="showPage('about')">
+                        <i class="fas fa-info-circle"></i>
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parks Section -->
+        <section id="parks" class="parks-section">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-swimming-pool"></i>
+                    Featured Destinations
+                </div>
+                <h2 class="section-title">Premium Water Parks</h2>
+                <p class="section-subtitle">Experience the thrill of India's finest water attractions with world-class facilities and safety standards.</p>
+            </div>
+            <div class="parks-grid" id="parks-grid">
+                <!-- Parks will be populated by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- About Page -->
+    <main id="about-page" class="page-content">
+        <section class="about-section">
+            <div class="about-content">
+                <h1>About AquaVenture India</h1>
+                <p>Welcome to AquaVenture India, where aquatic dreams come to life. We are the premier platform for discovering and booking India's most spectacular water park experiences.</p>
+                
+                <p>Our curated collection features only the finest water parks across India, each offering world-class attractions, impeccable safety standards, and unforgettable experiences for families and thrill-seekers alike.</p>
+                
+                <p>From heart-pounding water slides to serene lazy rivers, from massive wave pools to dedicated children's areas, we connect you with aquatic adventures that create lasting memories.</p>
+                
+                <p><strong>Secure & Seamless:</strong> Every booking is protected by Razorpay's industry-leading security, ensuring your transactions are safe and your experience is smooth from start to finish.</p>
+                
+                <p>Join thousands of satisfied adventurers who have discovered their perfect splash destination through AquaVenture India. Your next aquatic adventure awaits!</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Contact Page -->
+    <main id="contact-page" class="page-content">
+        <section class="contact-section">
+            <div class="contact-container">
+                <div class="section-header">
+                    <div class="section-badge">
+                        <i class="fas fa-headset"></i>
+                        Get In Touch
+                    </div>
+                    <h2 class="section-title">Contact Us</h2>
+                    <p class="section-subtitle">Have questions? We're here to help make your water park experience perfect.</p>
+                </div>
+                
+                <form class="contact-form" onsubmit="handleContactForm(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Message
+                    </button>
+                </form>
+                
+                <div class="contact-methods">
+                    <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="contact-method">
+                        <i class="fab fa-whatsapp"></i>
+                        <h3>WhatsApp</h3>
+                        <p>Instant Support</p>
+                    </a>
+                    <a href="mailto:support@aquaventure.com" class="contact-method">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email</h3>
+                        <p>24/7 Support</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Park Detail Page -->
+    <main id="park-detail-page" class="page-content">
+        <section class="park-detail-section">
+            <div class="container" style="max-width: 1400px; margin: 0 auto;">
+                <button class="back-button" onclick="showPage('home')">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Parks
+                </button>
+
+                <div class="park-hero">
+                    <div class="park-hero-image">
+                        <div class="park-hero-icon" id="park-detail-icon">🏊‍♂️</div>
+                    </div>
+                    <div class="park-hero-content">
+                        <h1 id="park-detail-name">Park Name</h1>
+                        <div class="park-hero-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="park-detail-location">City, State</span>
+                        </div>
+                        <p class="park-hero-description" id="park-detail-description">
+                            Park description will appear here
+                        </p>
+                        <div class="park-hero-pricing">
+                            <div class="price-item">
+                                <div class="price-label">Adult Entry</div>
+                                <div class="price-value" id="park-detail-price">₹899</div>
+                            </div>
+                            <div class="price-item">
+                                <div class="price-label">Child Entry</div>
+                                <div class="price-value" id="park-detail-child-price">₹649</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="park-details">
+                    <div class="detail-card">
+                        <h3><i class="fas fa-star"></i> Features & Attractions</h3>
+                        <ul id="park-features-list" class="detail-list">
+                            <!-- Features will be populated by JavaScript -->
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3><i class="fas fa-trophy"></i> Why Choose Us</h3>
+                        <ul id="park-highlights-list" class="detail-list">
+                            <!-- Highlights will be populated by JavaScript -->
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3><i class="fas fa-info-circle"></i> Park Information</h3>
+                        <div style="color: var(--text-secondary); line-height: 2;">
+                            <div style="margin-bottom: 1rem;">
+                                <i class="fas fa-clock" style="color: var(--secondary-cyan); margin-right: 0.5rem;"></i>
+                                <strong>Timings:</strong> <span id="park-timings">10:00 AM - 6:00 PM</span>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <i class="fas fa-phone" style="color: var(--secondary-cyan); margin-right: 0.5rem;"></i>
+                                <strong>Phone:</strong> <span id="park-phone">+91 98765 43210</span>
+                            </div>
+                            <div>
+                                <i class="fas fa-map-marker-alt" style="color: var(--secondary-cyan); margin-right: 0.5rem;"></i>
+                                <strong>Address:</strong> <span id="park-address">Full address here</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-section">
+                    <div class="booking-card">
+                        <div class="booking-content">
+                            <h3 class="booking-title">Book Your Adventure</h3>
+                            <p class="booking-subtitle">Secure your tickets with instant confirmation and flexible payment options.</p>
+                            
+                            <div class="selected-date-display">
+                                <div class="date-label">Selected Date</div>
+                                <div class="date-value" id="detail-selected-date">Select Date</div>
+                            </div>
+                            
+                            <div class="person-selector">
+                                <div class="person-row">
+                                    <div class="person-info">
+                                        <div class="person-type">Adults</div>
+                                        <div class="person-age">(12+ years)</div>
+                                    </div>
+                                    <div class="person-controls">
+                                        <button class="person-btn" onclick="updateDetailPersonCount('adults', -1)">−</button>
+                                        <span class="person-count" id="detail-adults-count">1</span>
+                                        <button class="person-btn" onclick="updateDetailPersonCount('adults', 1)">+</button>
+                                    </div>
+                                </div>
+                                <div class="person-row">
+                                    <div class="person-info">
+                                        <div class="person-type">Children</div>
+                                        <div class="person-age">(3-11 years)</div>
+                                    </div>
+                                    <div class="person-controls">
+                                        <button class="person-btn" onclick="updateDetailPersonCount('children', -1)">−</button>
+                                        <span class="person-count" id="detail-children-count">0</span>
+                                        <button class="person-btn" onclick="updateDetailPersonCount('children', 1)">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="total-pricing">
+                                <div class="total-amount" id="booking-price">₹899</div>
+                            </div>
+                            
+                            <div class="payment-breakdown">
+                                <div class="advance-payment" id="detail-advance">Pay Now: ₹50 (Advance)</div>
+                                <div class="remaining-payment" id="detail-remaining">Pay at Spot: ₹849</div>
+                            </div>
+                            
+                            <button class="book-now-button" id="detail-book-btn" onclick="showDetailCalendar()">
+                                <i class="fas fa-calendar-alt"></i>
+                                Select Date to Book
+                            </button>
+                            
+                            <div class="booking-features">
+                                <div class="booking-feature">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Secure Payment</span>
+                                </div>
+                                <div class="booking-feature">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <span>Mobile Tickets</span>
+                                </div>
+                                <div class="booking-feature">
+                                    <i class="fas fa-undo"></i>
+                                    <span>Easy Cancellation</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:support@aquaventure.com"><i class="fas fa-envelope"></i></a>
+                <a href="#" onclick="showPage('about')"><i class="fas fa-info-circle"></i></a>
+            </div>
+            <p class="footer-text">&copy; 2025 AquaVenture India. All rights reserved. | Secure payments by Razorpay</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <div class="success-modal-content">
+                <h2>🎉 Booking Confirmed!</h2>
+                <div class="booking-summary" id="booking-summary">
+                    <!-- Booking details will be populated by JavaScript -->
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">You will receive a confirmation email shortly. Please carry a valid ID and show this confirmation at the park entrance.</p>
+                <button class="btn-primary" onclick="closeModal()" style="width: 100%;">
+                    <i class="fas fa-check"></i>
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let detailPersonCount = { adults: 1, children: 0 };
+        let detailSelectedDate = null;
+        let calendarStates = {};
+
+        // Water parks data
+        const waterParks = [
+            {
+                id: 1,
+                name: "Wet n Joy",
+                city: "Lonavala",
+                state: "Maharashtra",
+                price: 899,
+                childPrice: 649,
+                icon: "🏊‍♂️",
+                description: "Experience the ultimate water adventure at Wet n Joy, Lonavala's premier water park destination with world-class attractions and safety standards.",
+                features: ["Wave Pool", "Multi-level Water Slides", "Kids Play Area", "Lazy River", "Rain Dance", "Food Court"],
+                timings: "10:00 AM - 6:00 PM",
+                address: "Mumbai-Pune Highway, Lonavala, Maharashtra 410401",
+                phone: "+91 98765 43210",
+                highlights: [
+                    "India's largest wave pool",
+                    "15+ thrilling water rides",
+                    "Safe environment for families",
+                    "Professional lifeguards on duty"
+                ]
+            },
+            {
+                id: 2,
+                name: "Water Kingdom",
+                city: "Mumbai",
+                state: "Maharashtra",
+                price: 999,
+                childPrice: 699,
+                icon: "🌊",
+                description: "Asia's largest themed water park offering world-class attractions and entertainment with cutting-edge technology and immersive experiences.",
+                features: ["Aqua Thriller", "Tornado", "Black Hole", "Multi Slide", "Wave Pool", "Kids Zone"],
+                timings: "10:30 AM - 6:30 PM",
+                address: "Borivali West, Mumbai, Maharashtra 400091",
+                phone: "+91 98765 43211",
+                highlights: [
+                    "Asia's largest themed water park",
+                    "Award-winning attractions",
+                    "International safety standards",
+                    "Multiple dining options"
+                ]
+            },
+            {
+                id: 3,
+                name: "EsselWorld Water Park",
+                city: "Gorai",
+                state: "Maharashtra",
+                price: 899,
+                childPrice: 649,
+                icon: "🏄‍♀️",
+                description: "India's favorite amusement park with exciting water rides and family entertainment in a beautiful island setting.",
+                features: ["Water Coaster", "Splash Pool", "River Rapids", "Kids Pool", "Water Basketball", "Cafeteria"],
+                timings: "10:00 AM - 7:00 PM",
+                address: "Gorai Island, Mumbai, Maharashtra 400091",
+                phone: "+91 98765 43212",
+                highlights: [
+                    "India's largest amusement park",
+                    "Unique water coaster experience",
+                    "Beautiful island location",
+                    "Combined land and water attractions"
+                ]
+            },
+            {
+                id: 4,
+                name: "Imagica Water Park",
+                city: "Khopoli",
+                state: "Maharashtra",
+                price: 1099,
+                childPrice: 799,
+                icon: "🎢",
+                description: "India's most innovative water park with cutting-edge rides and immersive experiences that blend technology with thrills.",
+                features: ["Loopy Woopy", "Swirl Whirl", "Splash Ahoy", "Lazy River", "Wave Pool", "Kids Ahoy"],
+                timings: "11:00 AM - 6:00 PM",
+                address: "Khopoli, Mumbai-Pune Expressway, Maharashtra 410203",
+                phone: "+91 98765 43213",
+                highlights: [
+                    "India's most innovative water park",
+                    "World-class themed attractions",
+                    "State-of-the-art safety systems",
+                    "Immersive storytelling experiences"
+                ]
+            },
+            {
+                id: 5,
+                name: "Ocean Park",
+                city: "Hyderabad",
+                state: "Telangana",
+                price: 799,
+                childPrice: 549,
+                icon: "🐠",
+                description: "Hyderabad's premier water park offering refreshing aquatic adventures for all ages in a natural spring water environment.",
+                features: ["Multi Slide Tower", "Wave Pool", "Lazy River", "Kids Pool", "Rain Dance", "Food Plaza"],
+                timings: "10:00 AM - 6:30 PM",
+                address: "Shamirpet, Hyderabad, Telangana 500078",
+                phone: "+91 98765 43214",
+                highlights: [
+                    "Hyderabad's largest water park",
+                    "Natural spring water",
+                    "Eco-friendly environment",
+                    "Adventure sports activities"
+                ]
+            },
+            {
+                id: 6,
+                name: "Fun N Food Village",
+                city: "Delhi",
+                state: "Delhi",
+                price: 699,
+                childPrice: 499,
+                icon: "🎡",
+                description: "Delhi's favorite family destination combining thrilling water rides with delicious food and entertainment options.",
+                features: ["Water Slides", "Swimming Pool", "Kids Area", "Wave Pool", "Rain Dance", "Multi Cuisine Restaurant"],
+                timings: "9:30 AM - 6:00 PM",
+                address: "Kapashera Border, New Delhi 110037",
+                phone: "+91 98765 43215",
+                highlights: [
+                    "Delhi's oldest water park",
+                    "Family-friendly atmosphere",
+                    "Affordable pricing",
+                    "Easy accessibility from Delhi"
+                ]
+            }
+        ];
+
+        // Razorpay configuration
+        const razorpayKeyId = 'rzp_test_ABC123';
+
+        // Utility functions
+        function isWeekend(date) {
+            const day = date.getDay();
+            return day === 0 || day === 6;
+        }
+
+        function formatDate(date) {
+            const options = { 
+                weekday: 'short', 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            };
+            return date.toLocaleDateString('en-IN', options);
+        }
+
+        // Populate parks grid
+        function populateParks() {
+            const parksGrid = document.getElementById('parks-grid');
+            parksGrid.innerHTML = '';
+
+            waterParks.forEach(park => {
+                const parkCard = document.createElement('div');
+                parkCard.className = 'park-card';
+                parkCard.onclick = () => showParkDetail(park.id);
+                
+                const featuresHtml = park.features.slice(0, 3).map(feature => 
+                    `<span class="feature-tag">${feature}</span>`
+                ).join('');
+
+                parkCard.innerHTML = `
+                    <div class="park-image">
+                        <div class="park-icon">${park.icon}</div>
+                    </div>
+                    <div class="park-content">
+                        <div class="park-header">
+                            <div>
+                                <h3 class="park-name">${park.name}</h3>
+                                <div class="park-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    ${park.city}, ${park.state}
+                                </div>
+                            </div>
+                            <div class="park-price">
+                                <div class="price-from">Starting from</div>
+                                <div class="price-amount">₹${park.price}</div>
+                            </div>
+                        </div>
+                        <div class="park-features">
+                            ${featuresHtml}
+                        </div>
+                        <div class="park-actions">
+                            <button class="btn-card-primary">
+                                <i class="fas fa-ticket-alt"></i>
+                                Book Now
+                            </button>
+                            <button class="btn-card-secondary">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                parksGrid.appendChild(parkCard);
+            });
+        }
+
+        // Show park detail page
+        function showParkDetail(parkId) {
+            const park = waterParks.find(p => p.id === parkId);
+            
+            // Reset state
+            detailPersonCount = { adults: 1, children: 0 };
+            detailSelectedDate = null;
+            
+            // Populate park details
+            document.getElementById('park-detail-icon').textContent = park.icon;
+            document.getElementById('park-detail-name').textContent = park.name;
+            document.getElementById('park-detail-location').textContent = `${park.city}, ${park.state}`;
+            document.getElementById('park-detail-description').textContent = park.description;
+            document.getElementById('park-detail-price').textContent = `₹${park.price}`;
+            document.getElementById('park-detail-child-price').textContent = `₹${park.childPrice}`;
+            document.getElementById('park-timings').textContent = park.timings;
+            document.getElementById('park-phone').textContent = park.phone;
+            document.getElementById('park-address').textContent = park.address;
+            
+            // Populate features
+            const featuresList = document.getElementById('park-features-list');
+            featuresList.innerHTML = '';
+            park.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.textContent = feature;
+                featuresList.appendChild(li);
+            });
+            
+            // Populate highlights
+            const highlightsList = document.getElementById('park-highlights-list');
+            highlightsList.innerHTML = '';
+            park.highlights.forEach(highlight => {
+                const li = document.createElement('li');
+                li.textContent = highlight;
+                highlightsList.appendChild(li);
+            });
+            
+            // Reset booking section
+            document.getElementById('detail-selected-date').textContent = 'Select Date';
+            document.getElementById('detail-adults-count').textContent = '1';
+            document.getElementById('detail-children-count').textContent = '0';
+            document.getElementById('booking-price').textContent = `₹${park.price}`;
+            document.getElementById('detail-advance').textContent = 'Pay Now: ₹50 (Advance)';
+            document.getElementById('detail-remaining').textContent = `Pay at Spot: ₹${park.price - 50}`;
+            
+            document.getElementById('detail-book-btn').innerHTML = `
+                <i class="fas fa-calendar-alt"></i>
+                Select Date to Book
+            `;
+            document.getElementById('detail-book-btn').onclick = showDetailCalendar;
+            
+            window.currentParkId = parkId;
+            showPage('park-detail');
+        }
+
+        // Update person count for detail page
+        function updateDetailPersonCount(type, change) {
+            const newCount = detailPersonCount[type] + change;
+            if (newCount >= 0 && newCount <= 20) {
+                if (type === 'adults' && newCount === 0 && detailPersonCount.children > 0) {
+                    return;
+                }
+                
+                detailPersonCount[type] = newCount;
+                document.getElementById(`detail-${type}-count`).textContent = newCount;
+                
+                if (window.currentParkId) {
+                    const park = waterParks.find(p => p.id === window.currentParkId);
+                    let adultPrice = park.price;
+                    let childPrice = park.childPrice;
+                    
+                    if (detailSelectedDate && isWeekend(detailSelectedDate)) {
+                        adultPrice = Math.floor(park.price * 1.2);
+                        childPrice = Math.floor(park.childPrice * 1.2);
+                    }
+                    
+                    const totalAmount = (adultPrice * detailPersonCount.adults) + (childPrice * detailPersonCount.children);
+                    document.getElementById('booking-price').textContent = `₹${totalAmount}`;
+                    
+                    const totalPersons = detailPersonCount.adults + detailPersonCount.children;
+                    const advanceAmount = totalPersons * 50;
+                    document.getElementById('detail-advance').textContent = `Pay Now: ₹${advanceAmount} (₹50 × ${totalPersons} persons)`;
+                    
+                    const remainingAmount = totalAmount - advanceAmount;
+                    document.getElementById('detail-remaining').textContent = `Pay at Spot: ₹${remainingAmount}`;
+                }
+            }
+        }
+
+        // Calendar functions
+        function showDetailCalendar() {
+            if (window.currentParkId) {
+                showCalendar(window.currentParkId);
+            }
+        }
+
+        function showCalendar(parkId) {
+            const modal = document.getElementById('success-modal');
+            const modalContent = modal.querySelector('.modal-content');
+            
+            modalContent.innerHTML = `
+                <div class="calendar-modal">
+                    <h2 style="text-align: center; margin-bottom: 2rem; background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                        <i class="fas fa-calendar-alt"></i> Select Visit Date
+                    </h2>
+                    <div class="calendar-header">
+                        <button class="calendar-nav-btn" onclick="changeMonth(${parkId}, -1)">‹</button>
+                        <div class="calendar-month-year" id="calendar-month-${parkId}"></div>
+                        <button class="calendar-nav-btn" onclick="changeMonth(${parkId}, 1)">›</button>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid-${parkId}"></div>
+                    <div class="calendar-legend">
+                        <div class="legend-item">
+                            <div class="legend-dot weekday"></div>
+                            <span>Weekday Price</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-dot weekend"></div>
+                            <span>Weekend Price (+20%)</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="closeModal()" style="width: 100%; margin-top: 1rem;">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                </div>
+            `;
+            
+            if (!calendarStates[parkId]) {
+                calendarStates[parkId] = {
+                    currentMonth: new Date().getMonth(),
+                    currentYear: new Date().getFullYear()
+                };
+            }
+            
+            renderCalendar(parkId);
+            modal.style.display = 'block';
+        }
+
+        function changeMonth(parkId, direction) {
+            calendarStates[parkId].currentMonth += direction;
+            if (calendarStates[parkId].currentMonth > 11) {
+                calendarStates[parkId].currentMonth = 0;
+                calendarStates[parkId].currentYear++;
+            } else if (calendarStates[parkId].currentMonth < 0) {
+                calendarStates[parkId].currentMonth = 11;
+                calendarStates[parkId].currentYear--;
+            }
+            renderCalendar(parkId);
+        }
+
+        function renderCalendar(parkId) {
+            const park = waterParks.find(p => p.id === parkId);
+            const state = calendarStates[parkId];
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'];
+            
+            document.getElementById(`calendar-month-${parkId}`).textContent = 
+                `${monthNames[state.currentMonth]} ${state.currentYear}`;
+            
+            const grid = document.getElementById(`calendar-grid-${parkId}`);
+            grid.innerHTML = '';
+            
+            // Add day headers
+            const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            dayHeaders.forEach(day => {
+                const header = document.createElement('div');
+                header.className = 'calendar-day-header';
+                header.textContent = day;
+                grid.appendChild(header);
+            });
+            
+            const firstDay = new Date(state.currentYear, state.currentMonth, 1);
+            const lastDay = new Date(state.currentYear, state.currentMonth + 1, 0);
+            const today = new Date();
+            
+            // Add empty cells
+            for (let i = 0; i < firstDay.getDay(); i++) {
+                const emptyCell = document.createElement('div');
+                grid.appendChild(emptyCell);
+            }
+            
+            // Add days
+            for (let day = 1; day <= lastDay.getDate(); day++) {
+                const date = new Date(state.currentYear, state.currentMonth, day);
+                const dayCell = document.createElement('div');
+                dayCell.className = 'calendar-day';
+                
+                if (date < today.setHours(0, 0, 0, 0)) {
+                    dayCell.classList.add('disabled');
+                } else {
+                    dayCell.onclick = () => selectDetailDate(date);
+                }
+                
+                if (isWeekend(date)) {
+                    dayCell.classList.add('weekend');
+                }
+                
+                let price = park.price;
+                if (isWeekend(date)) {
+                    price = Math.floor(price * 1.2);
+                }
+                
+                dayCell.innerHTML = `
+                    <div class="day-number">${day}</div>
+                    <div class="day-price">₹${price}</div>
+                `;
+                
+                grid.appendChild(dayCell);
+            }
+        }
+
+        function selectDetailDate(date) {
+            detailSelectedDate = date;
+            
+            document.getElementById('detail-selected-date').textContent = formatDate(date);
+            
+            document.getElementById('detail-book-btn').innerHTML = `
+                <i class="fas fa-ticket-alt"></i>
+                Book Now
+            `;
+            document.getElementById('detail-book-btn').onclick = initiatePaymentFromDetail;
+            
+            updateDetailPersonCount('adults', 0);
+            closeModal();
+        }
+
+        // Payment functions
+        function initiatePaymentFromDetail() {
+            if (window.currentParkId && detailSelectedDate) {
+                const park = waterParks.find(p => p.id === window.currentParkId);
+                
+                let adultPrice = park.price;
+                let childPrice = park.childPrice;
+                
+                if (isWeekend(detailSelectedDate)) {
+                    adultPrice = Math.floor(park.price * 1.2);
+                    childPrice = Math.floor(park.childPrice * 1.2);
+                }
+                
+                const totalAmount = (adultPrice * detailPersonCount.adults) + (childPrice * detailPersonCount.children);
+                const totalPersons = detailPersonCount.adults + detailPersonCount.children;
+                const advanceAmount = totalPersons * 50;
+                
+                const options = {
+                    key: razorpayKeyId,
+                    amount: advanceAmount * 100,
+                    currency: 'INR',
+                    name: 'AquaVenture India',
+                    description: `${park.name} - ${park.city}`,
+                    handler: function (response) {
+                        showSuccessModal(park.name, detailPersonCount, totalAmount, advanceAmount, detailSelectedDate);
+                    },
+                    modal: {
+                        ondismiss: function() {
+                            console.log('Payment cancelled by user');
+                        }
+                    },
+                    theme: {
+                        color: '#0066ff'
+                    }
+                };
+
+                const rzp = new Razorpay(options);
+                rzp.open();
+            } else if (!detailSelectedDate) {
+                showDetailCalendar();
+            }
+        }
+
+        function showSuccessModal(parkName, counts, totalAmount, advanceAmount, selectedDate) {
+            const modal = document.getElementById('success-modal');
+            const modalContent = modal.querySelector('.modal-content');
+            const remainingAmount = totalAmount - advanceAmount;
+            const totalPersons = counts.adults + counts.children;
+            
+            modalContent.innerHTML = `
+                <div class="success-modal-content">
+                    <h2>🎉 Booking Confirmed!</h2>
+                    <div class="booking-summary">
+                        <div class="summary-row">
+                            <span>Park:</span>
+                            <span>${parkName}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Visit Date:</span>
+                            <span>${formatDate(selectedDate)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Adults:</span>
+                            <span>${counts.adults} ${counts.adults === 1 ? 'person' : 'persons'}</span>
+                        </div>
+                        ${counts.children > 0 ? `
+                        <div class="summary-row">
+                            <span>Children:</span>
+                            <span>${counts.children} ${counts.children === 1 ? 'child' : 'children'}</span>
+                        </div>` : ''}
+                        <div class="summary-row total">
+                            <span>Total Amount:</span>
+                            <span>₹${totalAmount}</span>
+                        </div>
+                        <div class="summary-row highlight">
+                            <span>Advance Paid:</span>
+                            <span>₹${advanceAmount}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Pay at Spot:</span>
+                            <span>₹${remainingAmount}</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">You will receive a confirmation email shortly. Please carry a valid ID and show this confirmation at the park entrance.</p>
+                    <button class="btn-primary" onclick="closeModal()" style="width: 100%;">
+                        <i class="fas fa-check"></i>
+                        Close
+                    </button>
+                </div>
+            `;
+            modal.style.display = 'block';
+        }
+
+        // Navigation functions
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageName + '-page').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('nav-links');
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            
+            navLinks.classList.toggle('active');
+            menuBtn.classList.toggle('active');
+        }
+
+        function closeModal() {
+            document.getElementById('success-modal').style.display = 'none';
+        }
+
+        function smoothScrollTo(elementId) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Contact form handler
+        function handleContactForm(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const name = formData.get('name');
+            
+            const modal = document.getElementById('success-modal');
+            const modalContent = modal.querySelector('.modal-content');
+            modalContent.innerHTML = `
+                <div class="success-modal-content">
+                    <h2>📧 Message Sent!</h2>
+                    <p>Thank you ${name}! We've received your message and will get back to you soon.</p>
+                    <button class="btn-primary" onclick="closeModal(); document.getElementById('contact-page').querySelector('form').reset();" style="width: 100%;">
+                        <i class="fas fa-check"></i>
+                        Close
+                    </button>
+                </div>
+            `;
+            modal.style.display = 'block';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            populateParks();
+        });
+
+        // Event listeners
+        window.onclick = function(event) {
+            const modal = document.getElementById('success-modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modal = document.getElementById('success-modal');
+                if (modal.style.display === 'block') {
+                    closeModal();
+                }
+                const navLinks = document.getElementById('nav-links');
+                if (navLinks.classList.contains('active')) {
+                    toggleMobileMenu();
+                }
+            }
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navLinks = document.getElementById('nav-links');
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            
+            if (navLinks.classList.contains('active') && 
+                !navLinks.contains(event.target) && 
+                !menuBtn.contains(event.target)) {
+                toggleMobileMenu();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98f46c73d6b02e59',t:'MTc2MDU4NDg2MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
